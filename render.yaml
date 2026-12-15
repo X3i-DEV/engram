@@ -1,7 +1,7 @@
 # Render Blueprint: Engram landing page (static, free plan). Downloads come from GitHub Releases.
 services:
   - type: web
-    name: engram
+    name: x3i-engram
     runtime: static
     buildCommand: ""
     staticPublishPath: .
