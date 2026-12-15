@@ -12,8 +12,15 @@
 <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script src="memory.js" defer></script>
+<script src="bg3d.js" defer></script>
+<script src="footer.js" defer></script>
+<script src="layout.js" defer></script>
+<script src="sections.js" defer></script>
 </head>
 <body>
+<canvas id="bgmem" aria-hidden="true"></canvas>
+<canvas id="bg3d" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -57,24 +64,67 @@
 
   <section class="band" id="features">
     <div class="wrap">
-      <p class="eyebrow eyebrow--band">What it does</p>
+      <p class="eyebrow eyebrow--band"><b>{ 01 }</b> What it does</p>
       <h2 class="display display--md">Stop digging through chats for <em>that one form.</em></h2>
-      <div class="grid">
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><h3>Every version, kept</h3><p>Each save is a numbered version with a note. Compare any two side by side and roll back in one click.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Security check on save</h3><p>Webhook URLs, API keys and tokens in browser code are flagged on every version, on the server, before anyone ships them.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><h3>Ask Memory</h3><p>"Which tools use Tailwind?" Search notes and code in plain words, with an answer written from your team's own work.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/></svg></span><h3>Live, sandboxed preview</h3><p>React, HTML and Softr Vibe Coding blocks render right next to the code, with no network access, so previews can't leak anything.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Only me or Team</h3><p>Keep a draft, a folder or a note to yourself until it's ready, then share it with the team in one switch.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"/></svg></span><h3>Comments and @mentions</h3><p>Comment on a line, tag a teammate, and it waits for them on their Home until they've seen it.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span><h3>18 offline dev tools</h3><p>JSON, regex, JWT, SQL builders, spreadsheet compare and merge, and more. They run on your computer; nothing is uploaded.</p></article>
-        <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c.6-3.3 3.2-5.5 6.5-5.5s5.9 2.2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 13.8c1.6.8 2.7 2.6 3 5.2"/></svg></span><h3>Live with your team</h3><p>See who's online and what they're looking at. Changes arrive instantly, and quick search lives in your menu bar.</p></article>
+      <div class="bento">
+        <article class="tile tile--versions">
+          <div class="tile__ui" aria-hidden="true">
+            <div class="vline"><i class="vline__run"></i>
+              <span class="vnode"><b>v1</b><small>Carrier table</small></span><span class="vnode"><b>v2</b><small>Search added</small></span><span class="vnode"><b>v3</b><small>Telnyx row</small></span><span class="vnode is-now"><b>v4</b><small>current</small></span>
+            </div>
+            <pre class="mini-diff"><span class="del">-  const rows = CARRIERS;</span>
+<span class="add">+  const rows = useMemo(() =&gt; filter(q), [q]);</span></pre>
+          </div>
+          <h3>Every version, kept</h3><p>Each save is a numbered version with a note. Compare any two, roll back in one click.</p>
+        </article>
+        <article class="tile tile--sec">
+          <div class="tile__ui" aria-hidden="true">
+            <pre class="mini-code"><span class="k">const</span> HOOK = <span class="flag">"https://hook.make.com/…"</span>;</pre>
+            <span class="finding"><i></i>High · Webhook URL in browser code · line 4</span>
+          </div>
+          <h3>Security check on every save</h3><p>Keys, tokens and webhook URLs in browser code are flagged on the server before anyone ships them.</p>
+        </article>
+        <article class="tile tile--ask">
+          <div class="tile__ui" aria-hidden="true">
+            <div class="askbox"><span class="askbox__spark">✦</span><span class="askbox__type">Which tools use Tailwind?</span></div>
+            <div class="askres"><span>kpi-cards.tsx</span><span>carrier-lookup.jsx</span><span>portout-form.tsx</span></div>
+          </div>
+          <h3>Ask Memory</h3><p>Ask in plain words. Answers come from your team's own notes and code.</p>
+        </article>
+        <article class="tile tile--preview">
+          <div class="tile__ui" aria-hidden="true">
+            <div class="split"><pre class="mini-code mini-code--col"><span class="k">export default</span> () =&gt;
+  &lt;<span class="t">Lookup</span> q={q} /&gt;</pre>
+              <div class="render"><b>Carrier lookup</b><i class="render__search"></i><span><em>Bandwidth</em><em>981E</em></span><span><em>Lumen</em><em>9636</em></span><span><em>Telnyx</em><em>1937</em></span></div></div>
+          </div>
+          <h3>Live, sandboxed preview</h3><p>React, HTML and Softr Vibe Coding blocks render beside the code, with no network access.</p>
+        </article>
+        <article class="tile tile--share">
+          <div class="tile__ui" aria-hidden="true"><div class="sharesw"><i></i><span>Only me</span><span>Team</span></div></div>
+          <h3>Only me or Team</h3><p>Keep drafts to yourself, share when they're ready.</p>
+        </article>
+        <article class="tile tile--mention">
+          <div class="tile__ui" aria-hidden="true"><div class="bubble"><span class="av av--a">SK</span><p><b>@Priya</b> can you check the TN regex?</p></div><span class="waiting">Waiting on you</span></div>
+          <h3>Comments and @mentions</h3><p>Tag a teammate; it waits on their Home until they've seen it.</p>
+        </article>
+        <article class="tile tile--live">
+          <div class="tile__ui" aria-hidden="true"><div class="avs"><span class="av av--a">AM</span><span class="av av--b">SK</span><span class="av av--c">LT</span><span class="av av--d">PR</span></div><span class="viewing"><i></i>Arjun is viewing order-board.tsx</span></div>
+          <h3>Live with your team</h3><p>See who's online and what they're on. Changes arrive instantly.</p>
+        </article>
+        <article class="tile tile--tools">
+          <div class="marquee" aria-hidden="true"><div class="marquee__row">
+            <span>JSON formatter</span><span>Regex tester</span><span>JWT decoder</span><span>SQL builder</span><span>Spreadsheet compare</span><span>Spreadsheet merge</span><span>Base64</span><span>Diff</span><span>Cron explainer</span><span>UUID</span><span>TN validator</span><span>LRN lookup</span><span>CSV to JSON</span><span>URL parser</span><span>Timestamp</span><span>Hash</span><span>Case converter</span><span>Lorem</span>
+            <span>JSON formatter</span><span>Regex tester</span><span>JWT decoder</span><span>SQL builder</span><span>Spreadsheet compare</span><span>Spreadsheet merge</span><span>Base64</span><span>Diff</span><span>Cron explainer</span><span>UUID</span><span>TN validator</span><span>LRN lookup</span><span>CSV to JSON</span><span>URL parser</span><span>Timestamp</span><span>Hash</span><span>Case converter</span><span>Lorem</span>
+          </div></div>
+          <div class="tile__text"><h3>18 offline dev tools</h3><p>They run on your computer. Nothing you paste is uploaded.</p></div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="showcase wrap">
     <div class="showcase__text">
-      <p class="eyebrow">The tool page</p>
+      <p class="eyebrow"><b>{ 02 }</b> The tool page</p>
       <h2 class="display display--md">Code, preview and history, <em>side by side.</em></h2>
       <ul class="ticks">
         <li>A hint beside every file says whether it fits a Softr Vibe Coding block, a Custom Code block, or neither.</li>
@@ -90,63 +140,92 @@
   </section>
 
   <section class="wrap security" id="security">
-    <p class="eyebrow">Security</p>
+    <p class="eyebrow"><b>{ 03 }</b> Security</p>
     <h2 class="display display--md">Built for code that <em>shouldn't leak.</em></h2>
-    <div class="grid grid--3">
-      <div class="fact"><b>Invite-only</b><p>No public sign-up. An admin adds each person, and every company gets its own separate vault.</p></div>
-      <div class="fact"><b>Codes that lock</b><p>Five wrong codes lock an account for 15 minutes. Codes can't be tried anywhere except Engram's own sign-in.</p></div>
-      <div class="fact"><b>Rules on the server</b><p>Row-level security decides what each person can read and change, including "Only me" items. The app can't bypass it.</p></div>
-      <div class="fact"><b>Encrypted session</b><p>Your sign-in is stored with the macOS Keychain or Windows DPAPI, never in plain files.</p></div>
-      <div class="fact"><b>Sandboxed previews</b><p>Tool previews run with no network access and no form posts.</p></div>
-      <div class="fact"><b>Offline dev tools</b><p>Pasted data and spreadsheets stay on your computer. Nothing is sent or stored.</p></div>
+    <div class="editor">
+      <div class="editor__bar"><i></i><i></i><i></i><span>security.rules</span><span class="grow"></span><span class="editor__ok">6 rules · enforced on the server</span></div>
+      <ol class="editor__code">
+        <li><span class="c">// Engram's security, as it runs. The app can't switch any of this off.</span></li>
+        <li><span class="p">invite_only</span>        = <span class="b">true</span>              <span class="c">// no public sign-up; each company gets its own vault</span></li>
+        <li><span class="p">wrong_code_lockout</span> = <span class="s">"5 tries → 15 min"</span> <span class="c">// codes only work on Engram's own sign-in</span></li>
+        <li><span class="p">row_level_security</span> = <span class="s">"every table"</span>      <span class="c">// decides what each person reads and changes, incl. Only me</span></li>
+        <li><span class="p">session_storage</span>    = <span class="s">"Keychain · DPAPI"</span> <span class="c">// your sign-in is encrypted by the OS</span></li>
+        <li><span class="p">preview_network</span>    = <span class="b">none</span>              <span class="c">// tool previews can't call anything</span></li>
+        <li><span class="p">devtools_upload</span>    = <span class="b">false</span>             <span class="c">// pasted data never leaves your computer</span></li>
+        <li><span class="p">updates</span>            = <span class="s">"signed"</span>           <span class="c">// the app refuses anything not signed by us</span></li>
+      </ol>
     </div>
   </section>
 
   <section class="band" id="install">
     <div class="wrap">
-      <p class="eyebrow eyebrow--band">Install</p>
+      <p class="eyebrow eyebrow--band"><b>{ 04 }</b> Install</p>
       <h2 class="display display--md">Up and running <em>in a minute.</em></h2>
-      <div class="install">
-        <article class="os" data-os="mac">
-          <h3>Mac</h3>
-          <ol>
-            <li>Download <b>Engram-mac.zip</b> and open it.</li>
-            <li>Drag <b>Engram</b> into <b>Applications</b> and open it.</li>
-            <li>If macOS says it can't verify Engram, click <b>Done</b>. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. Only once.</li>
+      <div class="setup">
+        <div class="setup__head">
+          <div class="ossw" role="tablist" aria-label="Your computer"><i></i><button role="tab" aria-selected="true" data-os="mac">Mac</button><button role="tab" aria-selected="false" data-os="win">Windows</button></div>
+          <span class="setup__req" data-os-text="mac">macOS 13 or later · Apple silicon &amp; Intel</span><span class="grow"></span>
+          <a class="btn btn--sand" id="setupDl" data-dl="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="setupDlText">Download for Mac</span></a>
+        </div>
+        <div class="setup__body">
+          <ol class="steps" data-os="mac">
+            <li><button data-scene="mac-0"><b>Download and open the zip</b><span>Engram-mac.zip, about 8 MB.</span></button></li>
+            <li><button data-scene="mac-1"><b>Drag Engram into Applications</b><span>Then open it from there.</span></button></li>
+            <li><button data-scene="mac-2"><b>Allow it once</b><span>System Settings → Privacy &amp; Security → Open Anyway.</span></button></li>
+            <li><button data-scene="signin"><b>Sign in</b><span>Your work email and the 5-digit code from your admin.</span></button></li>
           </ol>
-          <a class="btn btn--sand" data-dl="mac" href="#">Download for Mac</a>
-        </article>
-        <article class="os" data-os="win">
-          <h3>Windows</h3>
-          <ol>
-            <li>Download <b>Engram-windows.zip</b> and unzip it somewhere permanent, such as Documents.</li>
-            <li>Open <b>Engram.exe</b> in the Engram folder.</li>
-            <li>If Windows shows "Windows protected your PC", click <b>More info → Run anyway</b>. Only once.</li>
+          <ol class="steps" data-os="win" hidden>
+            <li><button data-scene="win-0"><b>Download and unzip</b><span>Somewhere permanent, such as Documents.</span></button></li>
+            <li><button data-scene="win-1"><b>Open Engram.exe</b><span>In the Engram folder.</span></button></li>
+            <li><button data-scene="win-2"><b>Allow it once</b><span>"Windows protected your PC" → More info → Run anyway.</span></button></li>
+            <li><button data-scene="signin"><b>Sign in</b><span>Your work email and the 5-digit code from your admin.</span></button></li>
           </ol>
-          <a class="btn btn--sand" data-dl="win" href="#">Download for Windows</a>
-        </article>
+          <div class="stage" aria-hidden="true">
+            <div class="scene" data-scene="mac-0"><div class="mock mock--file"><span class="zip">ZIP</span><div><b>Engram-mac.zip</b><small>8.0 MB</small><span class="bar"><i></i></span></div></div></div>
+            <div class="scene" data-scene="mac-1"><div class="dragrow"><img src="img/icon.png" alt="" class="appicon appicon--drag"><span class="arrow">→</span><div class="folder"><span class="folder__tab"></span>Applications</div></div></div>
+            <div class="scene" data-scene="mac-2"><div class="mock mock--panel"><small>Privacy &amp; Security</small><p>"Engram" was blocked to protect your Mac.</p><span class="mock__btn mock__btn--pulse">Open Anyway</span></div></div>
+            <div class="scene" data-scene="win-0"><div class="dragrow"><span class="zip">ZIP</span><span class="arrow">→</span><div class="folder"><span class="folder__tab"></span>Documents › Engram</div></div></div>
+            <div class="scene" data-scene="win-1"><div class="exe"><img src="img/icon.png" alt="" class="appicon"><b>Engram.exe</b><i class="click"></i></div></div>
+            <div class="scene" data-scene="win-2"><div class="mock mock--panel"><b>Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognised app from starting.</p><span class="mock__link">More info</span><span class="mock__btn mock__btn--pulse">Run anyway</span></div></div>
+            <div class="scene" data-scene="signin"><div class="mock mock--login"><b>Sign in to Engram</b><span class="field">you@company.com</span><span class="code"><i>4</i><i>7</i><i>2</i><i>1</i><i>3</i></span><span class="mock__btn">Sign in</span></div></div>
+          </div>
+        </div>
       </div>
-      <p class="fine fine--band">Then sign in with your work email and the 5-digit code your admin sent you. <a data-dl="all" href="#">All versions and release notes</a></p>
+      <p class="fine fine--band">Updates arrive inside the app after this, no reinstalling. <a data-dl="all" href="#">All versions and release notes</a></p>
     </div>
   </section>
 
-  <section class="wrap faq" id="faq">
-    <p class="eyebrow">FAQ</p>
-    <h2 class="display display--md">Questions, <em>answered.</em></h2>
-    <details><summary>How do I get access?</summary><p>Engram is invite-only. Your company's admin adds you and sends a 5-digit code privately. If your company isn't on Engram yet, ask us to set up a vault for your team.</p></details>
-    <details><summary>Why does my computer warn me the first time?</summary><p>The app isn't signed with a paid Apple or Microsoft certificate yet, so your system asks you to confirm once. It's the same app everyone on your team uses.</p></details>
-    <details><summary>Can people outside my company see our tools?</summary><p>No. Each company has its own vault, and the database only returns rows to members of that vault. Items marked "Only me" are visible to their creator alone.</p></details>
-    <details><summary>Lost my code?</summary><p>Ask your admin to reset it; the old one stops working straight away. You can also change your own code anytime in Settings.</p></details>
-    <details><summary>How do updates arrive?</summary><p>Engram tells you when a new version is ready. Click <b>Update now</b> and it reloads in a few seconds, no reinstall. Every update is signed, and Engram refuses anything that isn't.</p></details>
-    <details><summary>Does it work offline?</summary><p>The dev tools work fully offline. The vault needs a connection to sync, and catches up as soon as you're back online.</p></details>
+  <section class="wrap faq2" id="faq">
+    <p class="eyebrow"><b>{ 05 }</b> FAQ</p>
+    <h2 class="display display--md">Ask it like <em>you'd ask Memory.</em></h2>
+    <div class="ask2">
+      <div class="ask2__bar"><span class="ask2__spark">✦</span><span class="ask2__q" id="askQ">How do I get access?</span><span class="ask2__caret"></span><span class="grow"></span><span class="ask2__kbd">↵</span></div>
+      <div class="ask2__chips" role="tablist" aria-label="Questions"><button role="tab" aria-selected="true" data-a="Engram is invite-only. Your company's admin adds you and sends a 5-digit code privately. If your company isn't on Engram yet, ask us to set up a vault for your team.">How do I get access?</button><button role="tab" aria-selected="false" data-a="The app isn't signed with a paid Apple or Microsoft certificate yet, so your system asks you to confirm once. It's the same app everyone on your team uses.">Why does my computer warn me the first time?</button><button role="tab" aria-selected="false" data-a="No. Each company has its own vault, and the database only returns rows to members of that vault. Items marked Only me are visible to their creator alone.">Can other companies see our tools?</button><button role="tab" aria-selected="false" data-a="Ask your admin to reset it; the old one stops working straight away. You can also change your own code any time in Settings.">I lost my code.</button><button role="tab" aria-selected="false" data-a="Engram tells you when a new version is ready. Click Update now and it reloads in a few seconds. Every update is signed, and Engram refuses anything that isn't.">How do updates arrive?</button><button role="tab" aria-selected="false" data-a="The dev tools work fully offline. The vault needs a connection to sync, and catches up as soon as you're back online.">Does it work offline?</button></div>
+      <div class="ask2__answer" role="tabpanel" aria-live="polite"><span class="ask2__from"><span class="ask2__spark">✦</span> Engram</span><p id="askA">Engram is invite-only. Your company's admin adds you and sends a 5-digit code privately. If your company isn't on Engram yet, ask us to set up a vault for your team.</p></div>
+    </div>
+    <noscript><dl class="faq-plain"><dt>How do I get access?</dt><dd>Engram is invite-only. Your company's admin adds you and sends a 5-digit code privately. If your company isn't on Engram yet, ask us to set up a vault for your team.</dd><dt>Why does my computer warn me the first time?</dt><dd>The app isn't signed with a paid Apple or Microsoft certificate yet, so your system asks you to confirm once. It's the same app everyone on your team uses.</dd><dt>Can other companies see our tools?</dt><dd>No. Each company has its own vault, and the database only returns rows to members of that vault. Items marked Only me are visible to their creator alone.</dd><dt>I lost my code.</dt><dd>Ask your admin to reset it; the old one stops working straight away. You can also change your own code any time in Settings.</dd><dt>How do updates arrive?</dt><dd>Engram tells you when a new version is ready. Click Update now and it reloads in a few seconds. Every update is signed, and Engram refuses anything that isn't.</dd><dt>Does it work offline?</dt><dd>The dev tools work fully offline. The vault needs a connection to sync, and catches up as soon as you're back online.</dd></dl></noscript>
   </section>
 </main>
 
-<footer class="foot wrap">
-  <span class="brand brand--sm">{ engram }</span>
-  <span>The team's shared memory.</span>
-  <span class="grow"></span>
-  <a data-dl="all" href="#">Releases</a>
+<footer class="foot3">
+  <div class="wrap">
+    <div class="foot3__top2">
+      <div><h2 class="display display--md foot3__cta">Give your team <em>a memory.</em></h2>
+        <div class="cta cta--left"><a class="btn btn--sand" data-dl="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Mac</a><a class="btn btn--line2" data-dl="win" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a></div></div>
+      <aside class="relcard"><span class="relcard__k">Release channel</span><b>Signed updates, in the app</b><p>New versions reach everyone with one click on <em>Update now</em>. No reinstalling.</p><a data-dl="all" href="#">Release notes →</a></aside>
+    </div>
+    <svg class="mark-foot" viewBox="0 0 1200 330" role="img" aria-label="engram, by X3i">
+      <defs>
+        <linearGradient id="footFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e9cc"/><stop offset="1" stop-color="#c2b28c"/></linearGradient>
+        <radialGradient id="footGlow"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="footMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="330"><circle id="footSpot" cx="300" cy="170" r="250" fill="url(#footGlow)"/></mask>
+      </defs>
+      <text class="w w--base" x="600" y="232" text-anchor="middle" textLength="1120" lengthAdjust="spacingAndGlyphs">engram</text>
+      <text class="w w--lit" x="600" y="232" text-anchor="middle" textLength="1120" lengthAdjust="spacingAndGlyphs" mask="url(#footMask)">engram</text>
+      <text class="tag" x="600" y="322" text-anchor="middle">BY X3I</text>
+    </svg>
+    <div class="statusbar"><span class="statusbar__live"><i></i>Engram for Mac &amp; Windows</span><nav aria-label="Footer"><a href="#features">Features</a><a href="#security">Security</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav><span class="grow"></span><button type="button" class="linkbtn" data-forget>Forget my trails</button><span>© 2026 X3i</span><a href="#top" class="statusbar__top" aria-label="Back to top">↑</a></div>
+  </div>
 </footer>
 </body>
 </html>
