@@ -21,7 +21,7 @@
       sw.classList.toggle("is-win", os === "win");
       sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.os === os)));
       setup.querySelectorAll(".steps").forEach((l) => (l.hidden = l.dataset.os !== os));
-      dl.href = os === "win" ? `https://github.com/X3i-DEV/engram/releases/latest/download/Engram-windows.zip` : `https://github.com/X3i-DEV/engram/releases/latest/download/Engram-mac.zip`;
+      dl.href = os === "win" ? "/download/windows" : "/download/mac";
       dlText.textContent = os === "win" ? "Download for Windows" : "Download for Mac";
       req.textContent = os === "win" ? "Windows 10 & 11 · 64-bit" : "macOS 13 or later · Apple silicon & Intel";
       show(0);

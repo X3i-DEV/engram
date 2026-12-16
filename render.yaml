@@ -1,4 +1,4 @@
-# Render Blueprint: Engram landing page (static, free plan). Downloads come from GitHub Releases.
+# Render Blueprint: Engram landing page (static, free plan). /download/* forwards to the latest release files.
 services:
   - type: web
     name: x3i-engram
@@ -21,3 +21,10 @@ services:
       - path: /img/*
         name: Cache-Control
         value: "public, max-age=604800"
+    routes:
+      - type: redirect
+        source: /download/mac
+        destination: https://github.com/X3i-DEV/engram/releases/latest/download/Engram-mac.zip
+      - type: redirect
+        source: /download/windows
+        destination: https://github.com/X3i-DEV/engram/releases/latest/download/Engram-windows.zip

@@ -1,10 +1,6 @@
 // Engram landing page: download links, the visitor's OS first, theme with the ink-bleed switch, reveal on scroll.
-const REPO = "X3i-DEV/engram";   // GitHub repo whose Releases hold Engram-mac.zip and Engram-windows.zip
-const LINKS = {
-  mac: `https://github.com/${REPO}/releases/latest/download/Engram-mac.zip`,
-  win: `https://github.com/${REPO}/releases/latest/download/Engram-windows.zip`,
-  all: `https://github.com/${REPO}/releases`,
-};
+// Downloads go through this site's own addresses; Render forwards them to the latest files (render.yaml, routes).
+const LINKS = { mac: "/download/mac", win: "/download/windows", all: "/releases.html" };
 
 const root = document.documentElement;
 const saved = (() => { try { return localStorage.getItem("engram-theme"); } catch { return null; } })();
